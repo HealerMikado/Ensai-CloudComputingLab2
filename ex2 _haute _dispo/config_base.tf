@@ -25,7 +25,7 @@ data "aws_subnets" "default" {
 }
 
 resource "aws_security_group" "web_sg" {
-  name        = "web-sg"
+  name        = "web-sg-haute-dispo"
   description = "Autorise SSH et HTTP  en entree, tout en sortie"
   vpc_id      = data.aws_vpc.default.id
 
@@ -58,8 +58,3 @@ resource "aws_security_group" "web_sg" {
   }
 }
 
-# Output : IP publique de l'instance
-output "instance_public_ip" {
-  description = "Adresse IP publique de l'instance EC2"
-  value       = aws_instance.ubuntu_vm.public_ip
-}

@@ -6,11 +6,11 @@
 
 resource "aws_launch_template" "ubuntu_template" {
   name_prefix   = "ubuntu-template-"
-  image_id      = "ami-0ecb62995f68bb549"
-  instance_type = 
-  key_name      = 
+  image_id      = ""
+  instance_type = ""
+  key_name      = ""
 
-  vpc_security_group_ids = 
+  vpc_security_group_ids = [] 
 
   block_device_mappings {
     device_name = "/dev/sda1"
@@ -32,25 +32,25 @@ resource "aws_launch_template" "ubuntu_template" {
 ########################################
 # Auto Scaling Group
 ########################################
-resource "aws_autoscaling_group" "web_asg" {
-  desired_capacity     = 
-  max_size             = 
-  min_size             = 
-  vpc_zone_identifier  = data.aws_subnets.default.ids
-  health_check_type    = "EC2"
-  target_group_arns    = [aws_lb_target_group.web_tg.arn]
+# resource "aws_autoscaling_group" "web_asg" {
+#   desired_capacity     = 
+#   max_size             = 
+#   min_size             = 
+#   vpc_zone_identifier  = data.aws_subnets.default.ids
+#   health_check_type    = "EC2"
+#   target_group_arns    = [aws_lb_target_group.web_tg.arn]
 
-  launch_template {
-    id      = 
-    version = 
-  }
+#   launch_template {
+#     id      =  ""
+#     version =  ""
+#   }
 
-  tag {
-    key                 = "Name"
-    value               = "web-asg-instance"
-    propagate_at_launch = true
-  }
-}
+#   tag {
+#     key                 = "Name"
+#     value               = "web-asg-instance"
+#     propagate_at_launch = true
+#   }
+# }
 
 ########################################
 # Load Balancer (ALB)
@@ -58,8 +58,8 @@ resource "aws_autoscaling_group" "web_asg" {
 # resource "aws_lb" "web_alb" {
 #   name               = "web-alb"
 #   internal           = false
-#   load_balancer_type = 
-#   security_groups    =
+#   load_balancer_type = ""
+#   security_groups    = []
 #   subnets            = data.aws_subnets.default.ids
 
 #   tags = {
@@ -73,7 +73,7 @@ resource "aws_autoscaling_group" "web_asg" {
 # resource "aws_lb_target_group" "web_tg" {
 #   name     = "web-tg"
 #   port     = 
-#   protocol = 
+#   protocol = ""
 #   vpc_id   = data.aws_vpc.default.id
 
 
@@ -99,10 +99,10 @@ resource "aws_autoscaling_group" "web_asg" {
 ########################################
 # Outputs
 ########################################
-output "load_balancer_dns_name" {
-  description = "Nom DNS du load balancer"
-  value       = aws_lb.web_alb.dns_name
-}
+# output "load_balancer_dns_name" {
+#   description = "Nom DNS du load balancer"
+#   value       = aws_lb.web_alb.dns_name
+# }
 
 output "security_group_id" {
   description = "ID du security group créé"

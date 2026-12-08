@@ -1,0 +1,9 @@
+#!/bin/bash
+apt update
+apt install -y python3-pip python3.14-venv
+git clone https://github.com/HealerMikado/Ensai-CloudComputingLab1.git
+cd Ensai-CloudComputingLab1
+python3 -m venv venv
+source venv/bin/activate
+pip3 install -r requirements.txt
+venv/bin/python app.py
